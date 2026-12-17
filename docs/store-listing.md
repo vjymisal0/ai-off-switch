@@ -54,7 +54,11 @@ Remove AI from Google Search without changing your browser or your search engine
 
 ## Data usage (store form)
 
-Collects no user data. None of the data types apply. The developer's privacy policy: PRIVACY.md in the source repository.
+Collects no user data. None of the data types apply.
+
+Privacy policy URL: https://github.com/vjymisal0/ai-off-switch/blob/main/PRIVACY.md
+
+Support / homepage URL: https://github.com/vjymisal0/ai-off-switch
 
 ## Screenshots to make (1280×800)
 
