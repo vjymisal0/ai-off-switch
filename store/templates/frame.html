@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store image</title>
+<link rel="stylesheet" href="../../extension/popup/popup.css">
+<style>
+  html, body { margin: 0; overflow: hidden; color-scheme: light; }
+  body { background: #e4e6e1; color: #1a1e23; font-family: var(--body); }
+  .stage { position: relative; display: flex; align-items: center; gap: 64px; height: 100vh; padding: 0 80px; box-sizing: border-box; }
+  .copy { flex: 0 0 430px; }
+  .copy h1 { margin: 0 0 18px; font: 600 52px/1.08 var(--display); letter-spacing: 0.005em; }
+  .copy p { margin: 0; font-size: 22px; line-height: 1.45; color: #555d66; max-width: 30ch; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 40px; font: 600 20px/1 var(--display); }
+  .brand img { width: 36px; height: 36px; }
+  .shot { flex: 1; display: flex; justify-content: center; }
+  .window { background: #f3f4f0; border: 1px solid #c7cbc3; border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px -24px rgb(26 30 35 / 0.45); }
+  .window iframe { display: block; border: 0; background: #e4e6e1; }
+  canvas { display: block; }
+  /* promo tiles */
+  .tile { display: flex; flex-direction: column; justify-content: center; height: 100vh; padding: 0 36px; box-sizing: border-box; }
+  .tile .name { display: flex; align-items: center; gap: 16px; font: 600 40px/1 var(--display); }
+  .tile .name img { width: 72px; height: 72px; }
+  .tile p { margin: 18px 0 0; font-size: 21px; line-height: 1.35; color: #555d66; }
+  .marquee { display: flex; align-items: center; justify-content: space-between; height: 100vh; padding: 0 110px; box-sizing: border-box; }
+  .marquee h1 { margin: 22px 0 14px; font: 600 64px/1.05 var(--display); max-width: 12ch; }
+  .marquee p { margin: 0; font-size: 26px; color: #555d66; max-width: 30ch; line-height: 1.4; }
+  .big-meter { display: flex; gap: 10px; }
+  .big-meter span { width: 110px; height: 160px; border-radius: 10px; background: #22272d; color: #f3f4f0; font: 600 124px/160px var(--display); text-align: center; position: relative; }
+  .big-meter span.lead { color: #6b737c; }
+  .big-meter span::after { content: ""; position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(rgb(0 0 0 / 0.4), transparent 22%, transparent 78%, rgb(0 0 0 / 0.4)), linear-gradient(transparent calc(50% - 1px), rgb(0 0 0 / 0.3) calc(50% - 1px), rgb(0 0 0 / 0.3) calc(50% + 1px), transparent calc(50% + 1px)); }
+  .meter-cap { margin-top: 18px; font: 500 28px/1.2 var(--display); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../../extension/lib/ns.js"></script>
+<script src="../../extension/lib/share-card.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const kind = q.get("kind");
+  const root = document.getElementById("root");
+  const ext = "../../extension/";
+  const icon = `${ext}icons/icon128.png`;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const meter = (n) => {
+    const ds = AIOFF.shareCard.digits(n);
+    const first = ds.search(/[1-9]/);
+    return [...ds].map((d, i) => `<span class="${i < first ? "lead" : ""}">${d}</span>`).join("");
+  };
+  if (kind === "tile") {
+    root.innerHTML = `<div class="tile"><div class="name"><img src="${icon}" alt="">AI Off Switch</div><p>Turn off AI in Google Search.<br>Hide YouTube Shorts.</p></div>`;
+  } else if (kind === "marquee") {
+    root.innerHTML = `<div class="marquee"><div><div class="brand"><img src="${icon}" alt="">AI Off Switch</div><h1>Google, without the AI answers</h1><p>Hides AI Overview, turns off AI Mode, removes YouTube Shorts. No tracking. Open source.</p></div><div><div class="big-meter">${meter(214)}</div><div class="meter-cap">AI answers hidden this week</div></div></div>`;
+  } else {
+    const page = q.get("page");
+    let shot;
+    if (page === "card") {
+      shot = `<div class="window"><canvas id="card" width="1200" height="630" style="width:640px;height:336px"></canvas></div>`;
+    } else {
+      const sizes = { popup: [320, 590, 1.18], options: [640, 640, 0.98], welcome: [640, 600, 0.98] };
+      const [w, h, s] = sizes[page];
+      const src = page === "popup" ? "popup/popup.html" : page === "options" ? "options/options.html" : "welcome/welcome.html#promise-title";
+      shot = `<div class="window" style="width:${w * s}px;height:${h * s}px"><iframe src="${ext}${src}" width="${w}" height="${h}" style="transform:scale(${s});transform-origin:0 0"></iframe></div>`;
+    }
+    root.innerHTML = `<div class="stage"><div class="copy"><div class="brand"><img src="${icon}" alt="">AI Off Switch</div><h1>${esc(q.get("title"))}</h1><p>${esc(q.get("sub"))}</p></div><div class="shot">${shot}</div></div>`;
+    if (page === "card") AIOFF.shareCard.draw(document.getElementById("card"), { aiOverview: 133, aiMode: 81, shorts: 57, headline: 214 });
+  }
+</script>
+</body>
+</html>

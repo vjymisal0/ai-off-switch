@@ -56,11 +56,22 @@ Remove AI from Google Search without changing your browser or your search engine
 
 Collects no user data. None of the data types apply.
 
-Privacy policy URL: https://github.com/vjymisal0/ai-off-switch/blob/main/PRIVACY.md
+Privacy policy URL: https://vjymisal0.github.io/ai-off-switch/privacy.html
 
-Support / homepage URL: https://github.com/vjymisal0/ai-off-switch
+Homepage URL: https://vjymisal0.github.io/ai-off-switch/
 
-## Screenshots to make (1280×800)
+Support URL: https://github.com/vjymisal0/ai-off-switch/issues
+
+## Images
+
+In store/. Rebuild with: node scripts/render-store-assets.mjs
+
+- Store icon: store-icon-128.png (96px artwork, 16px transparent padding)
+- Small promo tile: promo-small-440x280.png
+- Marquee promo tile: promo-marquee-1400x560.png
+- Screenshots (1280×800): screenshot-1-popup.png, screenshot-2-settings.png, screenshot-3-share.png, screenshot-4-privacy.png
+
+## Screenshot ideas for later (need a real Google page)
 
 1. A Google results page with the AI Overview gone, popup open showing the weekly count.
 2. The popup switches.

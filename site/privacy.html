@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy: AI Off Switch</title>
+  <link rel="icon" href="img/icon32.png">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="page site">
+  <main class="sheet doc">
+    <header class="bar">
+      <img src="img/icon128.png" alt="">
+      <a class="wordmark" href="./" style="margin-left:0;text-decoration:none">AI Off Switch</a>
+    </header>
+    <h1>Privacy policy</h1>
+    <p class="lede">Last updated: 17 December 2026</p>
+    <p><strong>AI Off Switch collects no data.</strong> Settings and counts stay in your browser's local storage.</p>
+
+    <h2>What is stored, and where</h2>
+    <ul>
+      <li>Your switch settings (five on/off values).</li>
+      <li>Daily counts of hidden items for the last 14 days, used for the weekly total.</li>
+    </ul>
+    <p>Both are kept in <code>chrome.storage.local</code> in your browser profile. They are not synced to your Google account and not sent to the developer or anyone else. Removing the extension deletes them.</p>
+
+    <h2>Network</h2>
+    <p>The extension makes no network requests of its own. It has no analytics, no tracking, no ads and no remote code, and it downloads no rules after you install it. It changes Google Search and YouTube pages your browser has already loaded, and it sends AI Mode searches to normal Google results using rules shipped inside the extension.</p>
+
+    <h2>Share card</h2>
+    <p>The share image is drawn on your computer. It leaves your computer only if you save or copy it and then share it yourself.</p>
+
+    <h2>Links you can click</h2>
+    <p>These open in a new tab, and only when you click them:</p>
+    <ul>
+      <li>the source code on GitHub;</li>
+      <li>"Report on GitHub" under "Something broke?": a prefilled GitHub issue with the extension version and your browser name and version. It includes the current tab's address only if you tick "Include this page's address". Nothing is sent until you submit the issue on GitHub yourself;</li>
+      <li>the store listing's Support tab;</li>
+      <li>the email sign-up page, if you choose to sign up;</li>
+      <li>Google's help pages about Chrome's own AI settings (on the welcome page);</li>
+      <li>this privacy policy.</li>
+    </ul>
+    <p>Those sites have their own privacy policies.</p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><code>storage</code>: keeps your settings and counts in this browser.</li>
+      <li><code>declarativeNetRequest</code>: rules inside the extension send AI Mode searches to normal results.</li>
+      <li><code>activeTab</code>: reads the current tab's address only when you ask for it to be included in a report.</li>
+      <li>Access to Google Search domains and www.youtube.com: to hide the AI Overview, AI Mode entry points and Shorts on those sites. The extension cannot read any other site.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p><a href="https://github.com/vjymisal0/ai-off-switch/issues/new">Open an issue on GitHub</a>.</p>
+  </main>
+</body>
+</html>
