@@ -25,7 +25,7 @@
   root.querySelectorAll("head > *:not(title)").forEach((el) => el.remove());
   root.querySelectorAll("script, style, link, noscript, iframe, template, meta, object, embed, video, audio, canvas, img").forEach((el) => el.remove());
   root.querySelectorAll("#gb, [aria-label*='Google Account' i], #avatar-btn, ytd-topbar-menu-button-renderer").forEach((el) => el.remove());
-  root.querySelectorAll("svg").forEach((el) => { el.innerHTML = ""; });
+  root.querySelectorAll("svg").forEach((el) => el.replaceChildren()); // no innerHTML: YouTube enforces Trusted Types
 
   const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/g;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT | NodeFilter.SHOW_COMMENT);

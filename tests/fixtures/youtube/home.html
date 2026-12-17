@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Hand-made: signed-out YouTube home is empty, so this follows the home grid structure
+     (ytd-rich-grid-renderer > ytd-rich-section-renderer > ytd-rich-shelf-renderer[is-shorts]). -->
+<html><body><ytd-app>
+<tp-yt-app-drawer id="guide"><ytd-guide-renderer id="guide-renderer"><ytd-guide-section-renderer>
+<ytd-guide-entry-renderer><a id="endpoint" href="/" title="Home"><yt-formatted-string>Home</yt-formatted-string></a></ytd-guide-entry-renderer>
+<ytd-guide-entry-renderer><a id="endpoint" title="Shorts"><yt-formatted-string>Shorts</yt-formatted-string></a></ytd-guide-entry-renderer>
+<ytd-guide-entry-renderer><a id="endpoint" href="/feed/subscriptions" title="Subscriptions"><yt-formatted-string>Subscriptions</yt-formatted-string></a></ytd-guide-entry-renderer>
+</ytd-guide-section-renderer></ytd-guide-renderer></tp-yt-app-drawer>
+<ytd-mini-guide-renderer><div id="items">
+<ytd-mini-guide-entry-renderer><a href="/" title="Home"><span>Home</span></a></ytd-mini-guide-entry-renderer>
+<ytd-mini-guide-entry-renderer><a href="/shorts/" title="Shorts"><span>Shorts</span></a></ytd-mini-guide-entry-renderer>
+</div></ytd-mini-guide-renderer>
+<ytd-page-manager id="page-manager"><ytd-browse><ytd-rich-grid-renderer><div id="contents">
+<ytd-rich-item-renderer><ytd-rich-grid-media><a id="thumbnail" href="/watch?v=aaaaaaaaaaa"></a><a id="video-title-link" href="/watch?v=aaaaaaaaaaa"><yt-formatted-string id="video-title">Weekend dal recipe</yt-formatted-string></a></ytd-rich-grid-media></ytd-rich-item-renderer>
+<ytd-rich-section-renderer><div id="content"><ytd-rich-shelf-renderer is-shorts=""><div id="title-container"><span id="title">Shorts</span></div><div id="contents">
+<ytd-rich-item-renderer><ytm-shorts-lockup-view-model-v2><ytm-shorts-lockup-view-model><a href="/shorts/s1aaaaaaaaa"></a><h3><a href="/shorts/s1aaaaaaaaa"><span>Quick paneer</span></a></h3></ytm-shorts-lockup-view-model></ytm-shorts-lockup-view-model-v2></ytd-rich-item-renderer>
+<ytd-rich-item-renderer><ytm-shorts-lockup-view-model-v2><ytm-shorts-lockup-view-model><a href="/shorts/s2aaaaaaaaa"></a><h3><a href="/shorts/s2aaaaaaaaa"><span>One-pan pasta</span></a></h3></ytm-shorts-lockup-view-model></ytm-shorts-lockup-view-model-v2></ytd-rich-item-renderer>
+</div></ytd-rich-shelf-renderer></div></ytd-rich-section-renderer>
+<ytd-rich-item-renderer><ytd-rich-grid-media><a id="thumbnail" href="/watch?v=bbbbbbbbbbb"></a><a id="video-title-link" href="/watch?v=bbbbbbbbbbb"><yt-formatted-string id="video-title">Knife skills 101</yt-formatted-string></a></ytd-rich-grid-media></ytd-rich-item-renderer>
+</div></ytd-rich-grid-renderer></ytd-browse></ytd-page-manager>
+</ytd-app></body></html>
