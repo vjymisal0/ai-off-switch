@@ -41,3 +41,11 @@ test("load drops unknown stored keys", async () => {
   assert.equal(s.paused, true);
   assert.ok(!("junk" in s));
 });
+
+test("two quick saves both stick", async () => {
+  const area = fakeStorage();
+  await Promise.all([settings.save(area, { googleWebOnly: true }), settings.save(area, { youtubeHideShorts: false })]);
+  const s = await settings.load(area);
+  assert.equal(s.googleWebOnly, true);
+  assert.equal(s.youtubeHideShorts, false);
+});

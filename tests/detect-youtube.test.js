@@ -66,3 +66,10 @@ test("video titled Shorts stays", () => {
   for (const el of found) assert.ok(!el.textContent.includes("My Shorts collection"));
   assert.deepEqual(detectYouTube.findShortsNavEntries(doc), []);
 });
+
+test("single Shorts are hidden only on home, search, subscriptions and watch pages", () => {
+  const yes = ["https://www.youtube.com/", "https://www.youtube.com/results?search_query=x", "https://www.youtube.com/feed/subscriptions", "https://www.youtube.com/watch?v=abc"];
+  const no = ["https://www.youtube.com/@chef/shorts", "https://www.youtube.com/feed/subscriptions/shorts", "https://www.youtube.com/feed/history", "https://www.youtube.com/shorts/abc", "https://www.youtube.com/@chef"];
+  for (const u of yes) assert.equal(detectYouTube.isFeedPage(u), true, u);
+  for (const u of no) assert.equal(detectYouTube.isFeedPage(u), false, u);
+});

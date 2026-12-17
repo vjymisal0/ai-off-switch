@@ -70,3 +70,25 @@ test("hiding does not trigger a rescan by itself", async () => {
   assert.equal(calls, 1);
   stop();
 });
+
+test("syncAll unhides elements that no longer match and hides new ones", () => {
+  const d = doc3();
+  const [a, b, c] = ["a", "b", "c"].map((id) => d.getElementById(id));
+  hider.hideAll([a], "shorts");
+  hider.hideAll([c], "aiMode");
+  assert.equal(hider.syncAll(d, [b], "shorts"), 1);
+  assert.ok(!a.hasAttribute("data-aioff-hidden"), "a reused element is shown again");
+  assert.equal(a.style.getPropertyValue("display"), "");
+  assert.equal(b.getAttribute("data-aioff-hidden"), "shorts");
+  assert.equal(c.getAttribute("data-aioff-hidden"), "aiMode", "other kinds untouched");
+});
+
+test("watch can rescan on watched attribute changes", async () => {
+  const d = makeDom(`<a id="x" href="/shorts/abc">x</a>`);
+  let calls = 0;
+  const stop = hider.watch(d.documentElement, () => calls++, { intervalMs: 20, attributes: ["href"] });
+  d.getElementById("x").setAttribute("href", "/watch?v=1");
+  await sleep(60);
+  assert.equal(calls, 2);
+  stop();
+});

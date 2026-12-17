@@ -13,7 +13,15 @@ AIOFF.counter = (() => {
   const lastKeys = (now, n) => Array.from({ length: n }, (_, i) => dayKey(daysBack(now, i)));
   const empty = () => Object.fromEntries(KINDS.map((k) => [k, 0]));
 
-  async function addCount(area, kind, n, now = new Date()) {
+  // Read-modify-write steps run one after another, so counts that arrive together are all kept.
+  let queue = Promise.resolve();
+  function addCount(area, kind, n, now = new Date()) {
+    const run = queue.then(() => addNow(area, kind, n, now));
+    queue = run.catch(() => {});
+    return run;
+  }
+
+  async function addNow(area, kind, n, now) {
     if (!KINDS.includes(kind) || !(n > 0)) return;
     const counts = (await area.get(KEY))[KEY] || {};
     const today = dayKey(now);

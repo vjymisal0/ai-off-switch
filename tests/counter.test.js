@@ -44,3 +44,14 @@ test("unknown kind and non-positive n ignored", async () => {
   await counter.addCount(area, "aiMode", -2, day(2026, 12, 17));
   assert.equal(area.data.counts, undefined);
 });
+
+test("counts arriving at the same time are all kept", async () => {
+  const area = fakeStorage();
+  const now = day(2026, 12, 17);
+  await Promise.all([
+    counter.addCount(area, "aiOverview", 1, now),
+    counter.addCount(area, "aiMode", 1, now),
+    counter.addCount(area, "aiOverview", 2, now),
+  ]);
+  assert.deepEqual(area.data.counts["2026-12-17"], { aiOverview: 3, aiMode: 1, shorts: 0 });
+});

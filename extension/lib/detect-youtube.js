@@ -39,5 +39,12 @@ AIOFF.detectYouTube = (() => {
     );
   }
 
-  return { findShortsShelves, findShortsNavEntries };
+  /** Pages where Shorts in the feed are hidden: home, search, subscriptions, watch.
+   *  Pages the user opened for Shorts (a channel Shorts tab, the Shorts player, history) are left alone. */
+  function isFeedPage(href) {
+    const { pathname } = new URL(href);
+    return ["/", "/results", "/feed/subscriptions", "/watch"].includes(pathname.replace(/\/+$/, "") || "/");
+  }
+
+  return { findShortsShelves, findShortsNavEntries, isFeedPage };
 })();

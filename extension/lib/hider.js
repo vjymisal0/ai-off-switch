@@ -21,7 +21,11 @@ AIOFF.hider = (() => {
 
   /** Restore every element hidden with this kind. */
   function unhideAll(root, kind) {
-    for (const el of root.querySelectorAll(`[${ATTR}="${kind}"]`)) {
+    for (const el of root.querySelectorAll(`[${ATTR}="${kind}"]`)) restore(el);
+  }
+
+  function restore(el) {
+    {
       const prev = el.getAttribute(PREV);
       el.style.removeProperty("display");
       if (prev) el.style.setProperty("display", prev);
@@ -30,8 +34,18 @@ AIOFF.hider = (() => {
     }
   }
 
-  /** Call onScan now, then at most once per intervalMs while nodes are added or removed. */
-  function watch(root, onScan, { intervalMs = 150 } = {}) {
+  /** Make `elements` the exact set hidden with this kind: show the rest again. Returns newly hidden count. */
+  function syncAll(root, elements, kind) {
+    const keep = new Set(elements);
+    for (const el of root.querySelectorAll(`[${ATTR}="${kind}"]`)) {
+      if (!keep.has(el)) restore(el);
+    }
+    return hideAll(elements, kind);
+  }
+
+  /** Call onScan now, then at most once per intervalMs while nodes are added or removed
+   *  (or, if `attributes` is given, while those attributes change). */
+  function watch(root, onScan, { intervalMs = 150, attributes = null } = {}) {
     const doc = root.ownerDocument || root;
     const Observer = doc.defaultView.MutationObserver;
     let timer = null;
@@ -44,7 +58,7 @@ AIOFF.hider = (() => {
       }, intervalMs);
     });
     onScan();
-    observer.observe(root, { childList: true, subtree: true });
+    observer.observe(root, attributes ? { childList: true, subtree: true, attributeFilter: attributes } : { childList: true, subtree: true });
     return () => {
       stopped = true;
       observer.disconnect();
@@ -52,5 +66,5 @@ AIOFF.hider = (() => {
     };
   }
 
-  return { ATTR, hideAll, unhideAll, watch };
+  return { ATTR, hideAll, unhideAll, syncAll, watch };
 })();

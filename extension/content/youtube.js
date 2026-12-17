@@ -8,8 +8,12 @@
 
   function scan() {
     if (!current || current.paused || !current.youtubeHideShorts) return;
-    const n = hider.hideAll(detectYouTube.findShortsShelves(document), "shorts");
-    hider.hideAll(detectYouTube.findShortsNavEntries(document), "shorts"); // menu entries are not counted
+    // One exact set per scan: YouTube reuses elements, so anything no longer a Shorts block is shown again.
+    const shelves = detectYouTube.isFeedPage(location.href) ? detectYouTube.findShortsShelves(document) : [];
+    const nav = detectYouTube.findShortsNavEntries(document);
+    const before = new Set(document.querySelectorAll("[data-aioff-hidden=shorts]"));
+    hider.syncAll(document, [...shelves, ...nav], "shorts");
+    const n = shelves.filter((el) => !before.has(el)).length; // menu entries are not counted
     if (n > 0) chrome.runtime.sendMessage({ type: "count", kind: "shorts", n }).catch(() => {});
   }
 
@@ -22,7 +26,7 @@
       stopWatching = null;
       return;
     }
-    if (!stopWatching) stopWatching = hider.watch(document.documentElement, scan, { intervalMs: 250 });
+    if (!stopWatching) stopWatching = hider.watch(document.documentElement, scan, { intervalMs: 250, attributes: ["href"] });
     else scan();
   }
 

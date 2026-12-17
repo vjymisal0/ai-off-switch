@@ -24,10 +24,16 @@ AIOFF.settings = (() => {
     return { ...DEFAULTS, ...clean(stored) };
   }
 
-  async function save(area, patch) {
-    const next = { ...(await load(area)), ...clean(patch) };
-    await area.set({ [KEY]: next });
-    return next;
+  // Saves run one after another, so two quick toggles both stick.
+  let queue = Promise.resolve();
+  function save(area, patch) {
+    const run = queue.then(async () => {
+      const next = { ...(await load(area)), ...clean(patch) };
+      await area.set({ [KEY]: next });
+      return next;
+    });
+    queue = run.catch(() => {});
+    return run;
   }
 
   return { KEY, DEFAULTS, load, save };
