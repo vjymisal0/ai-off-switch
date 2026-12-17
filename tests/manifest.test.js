@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { EXT, readJson } from "./helpers/load.js";
 
@@ -55,4 +55,13 @@ test("every file referenced by the manifest exists", () => {
 test("no remote URLs in manifest outside host permissions", () => {
   const { host_permissions, content_scripts, ...rest } = manifest;
   assert.ok(!/https?:\/\//.test(JSON.stringify(rest)), "remote URL found in manifest");
+});
+
+test("welcome page exists, is opened on install, and loads only local scripts", () => {
+  const html = readFileSync(path.join(EXT, "welcome/welcome.html"), "utf8");
+  assert.match(html, /<script src="welcome\.js"><\/script>/);
+  for (const [, src] of html.matchAll(/<script src="([^"]+)"/g)) {
+    assert.ok(existsSync(path.join(EXT, "welcome", src)), `missing ${src}`);
+  }
+  assert.match(readFileSync(path.join(EXT, "background.js"), "utf8"), /welcome\/welcome\.html/);
 });

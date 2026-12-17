@@ -47,3 +47,13 @@ test("only allowed external URLs appear", () => {
     assert.equal(m, null, `${rel(f)} contains a URL literal (${m && m[0]}); use AIOFF.links`);
   }
 });
+
+test("every link is empty or an https address", async () => {
+  const { loadLib } = await import("./helpers/load.js");
+  const { links } = loadLib("links");
+  for (const [name, value] of Object.entries(links)) {
+    assert.ok(value === "" || /^https:\/\/[^\s]+$/.test(value), `${name} = ${value}`);
+  }
+  assert.ok(links.HELP_GEMINI_URL.startsWith("https://support.google.com/chrome/"));
+  assert.ok(links.POLICY_AI_MODE_URL.startsWith("https://chromeenterprise.google/policies/"));
+});

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Welcome to AI Off Switch</title>
+  <link rel="stylesheet" href="../popup/popup.css">
+</head>
+<body class="page">
+  <main class="sheet">
+    <header class="bar">
+      <span class="lamp" aria-hidden="true"></span>
+      <span class="wordmark">AI Off Switch</span>
+    </header>
+
+    <h1>AI answers are now off in Google Search</h1>
+    <p class="lede">Search as usual. The AI Overview is hidden, AI Mode opens normal results, and YouTube Shorts are out of your feeds. Change any of it here or from the toolbar button.</p>
+    <div id="form"></div>
+    <p class="tip">Pin AI Off Switch from the Extensions menu in your toolbar, so this week's count is one click away.</p>
+
+    <section id="chrome-ai" aria-labelledby="chrome-ai-title">
+      <h2 id="chrome-ai-title">Chrome's own AI settings</h2>
+      <p class="lede">Chrome adds AI outside the pages this extension can touch. These are the switches Google documents. Tick them off as you go.</p>
+      <ul class="checklist">
+        <li>
+          <label class="check"><input type="checkbox"> <strong>Hide the Gemini button.</strong></label>
+          <p>Open Chrome's Settings, then <em>AI innovations</em>, then <em>Gemini in Chrome</em>. Under Preferences, turn off <em>Show Gemini at the top of the browser</em>.</p>
+          <p><button type="button" class="btn" id="open-gemini-settings">Open Gemini settings</button></p>
+        </li>
+        <li>
+          <label class="check"><input type="checkbox"> <strong>Turn off the Gemini shortcut.</strong></label>
+          <p>On the same page, turn off <em>Show Gemini in system tray and turn on keyboard shortcut</em> (Windows) or <em>Show Gemini in Mac menu bar and turn on keyboard shortcut</em> (Mac).</p>
+        </li>
+        <li>
+          <label class="check"><input type="checkbox"> <strong>AI Mode in the address bar.</strong></label>
+          <p>Google's help pages list no switch for this. Admins can turn it off with the Chrome policy <code>AIModeSettings</code> set to <code>1</code>. With <em>Turn off AI Mode</em> on, a search that opens Google's AI Mode page goes to normal results instead.</p>
+        </li>
+      </ul>
+      <p class="page-links">
+        <a id="help-gemini" target="_blank" rel="noopener">Google's Gemini in Chrome help</a>
+        <a id="policy-ai-mode" target="_blank" rel="noopener">The AIModeSettings policy</a>
+      </p>
+    </section>
+
+    <section class="promise" aria-labelledby="promise-title">
+      <h2 id="promise-title">What this extension does with your data</h2>
+      <ul>
+        <li>It runs only on Google Search and YouTube.</li>
+        <li>It never connects to the internet on its own: no analytics, no tracking, no remote code, no rules downloaded later.</li>
+        <li>Your settings and weekly counts stay in this browser. They are never uploaded.</li>
+        <li>The code is open source, so anyone can check these promises.</li>
+      </ul>
+      <p class="page-links">
+        <a id="source" target="_blank" rel="noopener">Read the source code</a>
+        <a id="privacy" target="_blank" rel="noopener">Privacy policy</a>
+      </p>
+    </section>
+
+    <section id="signup" aria-labelledby="signup-title">
+      <h2 id="signup-title">Hear about new features</h2>
+      <p class="lede">Get an email when AI Off Switch adds something new. The sign-up page opens in a new tab.</p>
+      <a class="btn" id="signup-link" target="_blank" rel="noopener">Sign up for updates</a>
+    </section>
+
+    <p class="page-links end"><button type="button" class="link" id="open-options">All settings</button></p>
+  </main>
+
+  <script src="../lib/ns.js"></script>
+  <script src="../lib/links.js"></script>
+  <script src="../lib/settings.js"></script>
+  <script src="../lib/settings-form.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

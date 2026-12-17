@@ -356,3 +356,32 @@ a, .link {
   gap: 20px;
   margin-top: 14px;
 }
+.page .tip {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.checklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.checklist li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.checklist .check { margin: 0; font-size: 15px; }
+.checklist .check input { width: 16px; height: 16px; }
+.checklist p {
+  margin: 4px 0 0 22px;
+  max-width: 62ch;
+}
+.checklist .btn { margin-top: 6px; }
+.page code {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--panel);
+  font-size: 0.9em;
+}
+.page-links.end { margin-top: 40px; }
