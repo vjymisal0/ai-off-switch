@@ -3,6 +3,12 @@
   "name": "AI Off Switch",
   "version": "1.0.0",
   "description": "Turn off AI Overviews and AI Mode in Google Search, and hide YouTube Shorts. No tracking, no network calls.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "minimum_chrome_version": "138",
   "permissions": [
     "storage",
@@ -204,7 +210,11 @@
   },
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "AI Off Switch"
+    "default_title": "AI Off Switch",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
   },
   "options_page": "options/options.html",
   "declarative_net_request": {

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- AI Off Switch icon: "AI" over a rocker switch in the off position. -->
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#1A1E23"/>
+  <text x="64" y="64" text-anchor="middle" font-family="Bahnschrift, 'DIN Alternate', Arial, sans-serif" font-weight="700" font-size="56" letter-spacing="1" fill="#F3F4F0">AI</text>
+  <rect x="25" y="78" width="78" height="32" rx="7" fill="none" stroke="#A3AAB1" stroke-width="6"/>
+  <rect x="34" y="87" width="26" height="14" rx="3" fill="#E09A1A"/>
+</svg>
