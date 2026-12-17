@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Off Switch settings</title>
+  <link rel="stylesheet" href="../popup/popup.css">
+</head>
+<body class="page">
+  <main class="sheet">
+    <header class="bar">
+      <span class="lamp" aria-hidden="true"></span>
+      <span class="wordmark">AI Off Switch</span>
+    </header>
+
+    <h1>Settings</h1>
+    <p class="lede">Changes apply right away, on open tabs too.</p>
+    <div id="form"></div>
+
+    <section class="promise" aria-labelledby="promise-title">
+      <h2 id="promise-title">What this extension does with your data</h2>
+      <ul>
+        <li>It runs only on Google Search and YouTube.</li>
+        <li>It never connects to the internet on its own: no analytics, no tracking, no remote code, no rules downloaded later.</li>
+        <li>Your settings and weekly counts stay in this browser. They are never uploaded.</li>
+        <li>The code is open source, so anyone can check these promises.</li>
+      </ul>
+      <p class="page-links">
+        <a id="source" target="_blank" rel="noopener">Read the source code</a>
+        <a id="privacy" target="_blank" rel="noopener">Privacy policy</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="../lib/ns.js"></script>
+  <script src="../lib/links.js"></script>
+  <script src="../lib/settings.js"></script>
+  <script src="../lib/settings-form.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

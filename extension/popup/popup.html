@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Off Switch</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="popup">
+  <header class="bar">
+    <span class="lamp" aria-hidden="true"></span>
+    <span class="wordmark">AI Off Switch</span>
+    <span class="status" id="status">On</span>
+  </header>
+
+  <section class="tally" aria-labelledby="tally-text">
+    <p class="sr-only" id="tally-text" aria-live="polite">Hid 0 AI answers this week</p>
+    <div class="tally-row" aria-hidden="true">
+      <p class="tally-word">Hid</p>
+      <div class="meter" id="meter"></div>
+    </div>
+    <p class="tally-word tally-tail" id="tally-tail" aria-hidden="true">AI answers this week</p>
+    <p class="breakdown" id="breakdown"></p>
+
+    <button type="button" class="btn btn-primary" id="share" aria-expanded="false" aria-controls="share-panel">Share this week</button>
+    <div class="share-panel" id="share-panel" hidden>
+      <img class="share-preview" id="share-preview" alt="">
+      <div class="share-actions">
+        <a class="btn" id="download" download="ai-off-switch-this-week.png">Download image</a>
+        <button type="button" class="btn" id="copy">Copy image</button>
+      </div>
+      <p class="note" id="share-note" role="status"></p>
+    </div>
+  </section>
+
+  <section id="form" aria-label="Switches"></section>
+
+  <details class="broke" id="broke">
+    <summary>Something broke?</summary>
+    <p>Reports open in a new tab. Nothing is sent until you send it there.</p>
+    <label class="check" id="include-url-row"><input type="checkbox" id="include-url"> Include this page's address</label>
+    <div class="broke-actions">
+      <button type="button" class="btn" id="report-github">Report on GitHub</button>
+      <button type="button" class="btn" id="report-store">Ask on the store's Support tab</button>
+    </div>
+  </details>
+
+  <footer class="foot">
+    <button type="button" class="link" id="open-options">All settings</button>
+    <a id="privacy" target="_blank" rel="noopener">Privacy</a>
+    <a id="source" target="_blank" rel="noopener">Source code</a>
+  </footer>
+
+  <script src="../lib/ns.js"></script>
+  <script src="../lib/links.js"></script>
+  <script src="../lib/settings.js"></script>
+  <script src="../lib/counter.js"></script>
+  <script src="../lib/settings-form.js"></script>
+  <script src="../lib/share-card.js"></script>
+  <script src="../lib/report.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
