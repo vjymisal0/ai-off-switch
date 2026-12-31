@@ -43,6 +43,18 @@ npm run package          # builds dist/ai-off-switch-<version>.zip
 
 `npm run e2e` opens a browser window. If Google or YouTube shows a CAPTCHA it prints `BLOCKED` and skips that site; it never tries to get past one.
 
+GitHub Actions runs `npm test` on Windows for every pull request and push to `main`. The live check is not part of it.
+
+### Release
+
+Nothing is published automatically.
+
+1. Raise `version` in `extension/manifest.json` and merge to `main` once the tests pass.
+2. Run `npm run package`.
+3. Upload the zip from `dist/` to the Chrome Web Store and Microsoft Edge Add-ons by hand. The listing text is in [docs/store-listing.md](docs/store-listing.md).
+
+The [website](https://vjymisal0.github.io/ai-off-switch/) is the `site/` folder, served by GitHub Pages from the `gh-pages` branch. After changing `site/` on `main`, update that branch with `git subtree push --prefix site origin gh-pages`.
+
 ### Layout
 
 - `extension/`: the shipped package. `lib/` holds the logic (detection, URL rules, settings, counter) as classic scripts on `globalThis.AIOFF`, shared by content scripts, pages, the service worker and the tests. `rules/` holds the static redirect rules.
